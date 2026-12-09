@@ -129,15 +129,15 @@ export default function CakePage({ sfxEnabled, onMissionComplete, onNavigate }) 
   return (
     <div className="page-enter page-shell">
       <div className="page-header-block">
-        <span className="eyebrow">MISSION 03 · 12 BIRTHDAY CANDLES</span>
+        <span className="eyebrow">MISSION 03 · 12 GOLDEN CANDLES</span>
         <h1>Make a Wish &amp; <em>Blow Out All 12!</em></h1>
-        <p>Tap each glowing candle, hit Wind Blast, or blow into your phone mic to extinguish all 12 flames.</p>
+        <p>Tap individual golden candles, hit Wind Blast, or blow into your phone mic to extinguish all 12 flames.</p>
       </div>
 
       <div className="cake-stage glass-card" ref={stageRef}>
         <div className={`cake-counter-badge ${allOut ? 'all-out' : ''}`}>
           <Flame size={15} />
-          <span>{allOut ? '12 / 12 Blown Out! Wish Launched!' : `${remaining} of 12 candles glowing`}</span>
+          <span>{allOut ? '12 / 12 Blown Out! Wish Granted!' : `${remaining} of 12 candles glowing`}</span>
         </div>
 
         <div className={`galactic-cake ${allOut ? 'cake-celebrated' : ''}`}>
@@ -181,8 +181,8 @@ export default function CakePage({ sfxEnabled, onMissionComplete, onNavigate }) 
 
         <p className="cake-wish-text">
           {allOut
-            ? 'BOOM! All 12 candles out — your Level 12 birthday wish is zooming across the galaxy! 🚀✨'
-            : 'Close your eyes, make an awesome 12th birthday wish, and blow out the candles!'}
+            ? 'BOOM! All 12 candles out — may every single Level 12 wish come true! 👑✨'
+            : 'Close your eyes, make an epic 12th birthday wish, and blow out the candles!'}
         </p>
 
         <div className="cake-actions">
@@ -205,8 +205,8 @@ export default function CakePage({ sfxEnabled, onMissionComplete, onNavigate }) 
               <button type="button" className="button button-outline" onClick={relightAll}>
                 <RotateCcw size={16} /> Relight 12 Candles
               </button>
-              <button type="button" className="button button-cyan" onClick={() => onNavigate('wishes')}>
-                Next: Space Pods &amp; Letter <ArrowRight size={16} />
+              <button type="button" className="button button-gold" onClick={() => onNavigate('wishes')}>
+                Next: Gold Seals &amp; Letter <ArrowRight size={16} />
               </button>
             </>
           )}
@@ -217,10 +217,10 @@ export default function CakePage({ sfxEnabled, onMissionComplete, onNavigate }) 
 
       <div className="page-next-bar">
         <button type="button" className="button button-outline" onClick={() => onNavigate('arcade')}>
-          Back to Arcade
+          Back to Gold Rush
         </button>
         <button type="button" className="button button-gold" onClick={() => onNavigate('wishes')}>
-          Next Station: Pods &amp; Letter <ArrowRight size={16} />
+          Next: Gold Seals &amp; Letter <ArrowRight size={16} />
         </button>
       </div>
     </div>

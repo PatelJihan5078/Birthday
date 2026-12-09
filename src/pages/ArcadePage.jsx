@@ -4,17 +4,17 @@ import { playPop, playVictory } from '../utils/sound';
 import { triggerBurst } from '../components/SpaceCanvas';
 
 const TARGET_TYPES = [
-  { kind: 'cyan', emoji: '🎈', points: 10, label: '+10', color: '#38bdf8', size: 58 },
-  { kind: 'purple', emoji: '🛸', points: 20, label: '+20', color: '#c084fc', size: 60 },
-  { kind: 'orange', emoji: '🚀', points: 30, label: '+30', color: '#fb923c', size: 62 },
-  { kind: 'gold', emoji: '⭐', points: 50, label: '+50!', color: '#fde047', size: 56 },
+  { kind: 'coin', emoji: '🪙', points: 10, label: '+10', color: '#d4a243', size: 58 },
+  { kind: 'star', emoji: '⭐', points: 20, label: '+20', color: '#fde047', size: 60 },
+  { kind: 'crown', emoji: '👑', points: 35, label: '+35', color: '#f7d06b', size: 62 },
+  { kind: 'trophy', emoji: '🏆', points: 50, label: '+50!', color: '#fffbeb', size: 58 },
 ];
 
 const BEST_SCORE_KEY = 'divya_12_balloon_best';
 
 export default function ArcadePage({ sfxEnabled, onMissionComplete, onNavigate }) {
-  const [mode, setMode] = useState('rush'); // rush | chill
-  const [phase, setPhase] = useState('idle'); // idle | playing | finished
+  const [mode, setMode] = useState('rush');
+  const [phase, setPhase] = useState('idle');
   const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState(() => {
     try {
@@ -81,7 +81,7 @@ export default function ArcadePage({ sfxEnabled, onMissionComplete, onNavigate }
             triggerBurst({
               x: rect.left + rect.width / 2,
               y: rect.top + rect.height / 2,
-              count: 75,
+              count: 80,
               kind: 'firework',
             });
           }
@@ -177,9 +177,9 @@ export default function ArcadePage({ sfxEnabled, onMissionComplete, onNavigate }
   return (
     <div className="page-enter page-shell">
       <div className="page-header-block">
-        <span className="eyebrow">MISSION 02 · SPACE ARCADE</span>
-        <h1>Cosmic <em>Balloon &amp; UFO Pop!</em></h1>
-        <p>Pop floating balloons, UFOs, rockets &amp; golden stars. Score 50+ points to clear Mission 02!</p>
+        <span className="eyebrow">MISSION 02 · GOLD RUSH ARCADE</span>
+        <h1>Golden <em>Crown &amp; Trophy Rush</em></h1>
+        <p>Tap floating gold coins, stars, crowns &amp; trophies. Score 50+ points to clear Mission 02!</p>
       </div>
 
       <div className="arcade-shell glass-card">
@@ -205,19 +205,19 @@ export default function ArcadePage({ sfxEnabled, onMissionComplete, onNavigate }
           {phase === 'idle' && (
             <div className="arcade-overlay">
               <div className="arcade-legend">
-                <span>🎈 +10</span>
-                <span>🛸 +20</span>
-                <span>🚀 +30</span>
-                <span>⭐ +50</span>
+                <span>🪙 +10</span>
+                <span>⭐ +20</span>
+                <span>👑 +35</span>
+                <span>🏆 +50</span>
               </div>
-              <h3>Choose Your Arcade Mode, Divya!</h3>
-              <p>Build a 5+ streak for +10 bonus points on every pop!</p>
+              <h3>Ready for Gold Rush, Divya?</h3>
+              <p>Reach a 5+ streak for +10 bonus gold points per tap!</p>
               <div className="overlay-btns">
-                <button type="button" className="button button-cyan" onClick={() => startGame('rush')}>
+                <button type="button" className="button button-gold" onClick={() => startGame('rush')}>
                   <Play size={17} /> 25s Turbo Rush
                 </button>
                 <button type="button" className="button button-outline" onClick={() => startGame('chill')}>
-                  <InfinityIcon size={17} /> Chill Endless Pop
+                  <InfinityIcon size={17} /> Chill Endless Mode
                 </button>
               </div>
             </div>
@@ -228,10 +228,10 @@ export default function ArcadePage({ sfxEnabled, onMissionComplete, onNavigate }
               <div className="arcade-top-bar">
                 {combo >= 3 ? (
                   <div className="combo-badge">
-                    <Star size={14} fill="currentColor" /> {combo}x Streak!
+                    <Star size={14} fill="currentColor" /> {combo}x Gold Streak!
                   </div>
                 ) : (
-                  <span className="arcade-hint-mini">Tap targets fast!</span>
+                  <span className="arcade-hint-mini">Tap gold targets fast!</span>
                 )}
                 {mode === 'chill' && (
                   <button type="button" className="mini-stop-btn" onClick={() => setPhase('finished')}>
@@ -253,7 +253,7 @@ export default function ArcadePage({ sfxEnabled, onMissionComplete, onNavigate }
                       width: `${t.size}px`,
                       height: `${t.size}px`,
                       borderColor: t.color,
-                      boxShadow: `0 0 22px ${t.color}66, inset 0 0 12px ${t.color}33`,
+                      boxShadow: `0 0 22px ${t.color}55, inset 0 0 12px ${t.color}28`,
                     }}
                     onPointerDown={(e) => popTarget(t, e)}
                     aria-label={`Pop ${t.kind} for ${t.points} points`}
@@ -281,13 +281,13 @@ export default function ArcadePage({ sfxEnabled, onMissionComplete, onNavigate }
               <h3>Final Score: {score}</h3>
               <p>
                 {score >= 220
-                  ? 'LEGENDARY! Level 12 Space Pro!'
+                  ? 'ROYAL LEGEND! Level 12 Gold Master!'
                   : score >= 50
                     ? 'Awesome job, Divya! Mission 02 Unlocked!'
-                    : 'Close! Reach 50+ points to unlock the Arcade Mission badge!'}
+                    : 'Close! Score 50+ points to unlock the Gold Rush badge!'}
               </p>
               <div className="overlay-btns">
-                <button type="button" className="button button-cyan" onClick={() => startGame(mode)}>
+                <button type="button" className="button button-outline" onClick={() => startGame(mode)}>
                   <RotateCcw size={16} /> Play Again
                 </button>
                 <button type="button" className="button button-gold" onClick={() => onNavigate('cake')}>
@@ -301,10 +301,10 @@ export default function ArcadePage({ sfxEnabled, onMissionComplete, onNavigate }
 
       <div className="page-next-bar">
         <button type="button" className="button button-outline" onClick={() => onNavigate('home')}>
-          Back to Launchpad
+          Back to VIP Home
         </button>
         <button type="button" className="button button-gold" onClick={() => onNavigate('cake')}>
-          Next Station: 12-Candle Cake <ArrowRight size={16} />
+          Next: Black &amp; Gold Cake <ArrowRight size={16} />
         </button>
       </div>
     </div>

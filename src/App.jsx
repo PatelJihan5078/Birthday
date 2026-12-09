@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  AudioLines, Cake, Camera, Gamepad2, Gift, Home, Mail, Music2,
+  AudioLines, Cake, Camera, Crown, Gamepad2, Gift, Mail, Music2,
   PartyPopper, Volume2, VolumeX
 } from 'lucide-react';
 import SpaceCanvas, { triggerBurst } from './components/SpaceCanvas';
@@ -13,7 +13,7 @@ import GiftPage from './pages/GiftPage';
 import { BIRTHDAY_MELODY, playTone, playVictory, playWhoosh } from './utils/sound';
 
 const NAV_PAGES = [
-  { id: 'home', label: 'Launch', icon: Home },
+  { id: 'home', label: 'VIP', icon: Crown },
   { id: 'arcade', label: 'Arcade', icon: Gamepad2 },
   { id: 'cake', label: 'Cake', icon: Cake },
   { id: 'wishes', label: 'Wishes', icon: Mail },
@@ -97,7 +97,7 @@ export default function App() {
   const [nowTick, setNowTick] = useState(Date.now());
   const [photos, setPhotos] = useState([]);
   const [missions, setMissions] = useState({
-    rocket: false,
+    crest: false,
     arcade: false,
     cake: false,
     pods: false,
@@ -143,7 +143,7 @@ export default function App() {
     if (sfxEnabled) playVictory();
     const x = e?.clientX && e.clientX > 0 ? e.clientX : window.innerWidth / 2;
     const y = e?.clientY && e.clientY > 0 ? e.clientY : window.innerHeight * 0.25;
-    triggerBurst({ x, y, count: 85, kind: 'firework' });
+    triggerBurst({ x, y, count: 90, kind: 'firework' });
   };
 
   const handleBackgroundTap = (e) => {
@@ -156,16 +156,15 @@ export default function App() {
   return (
     <div className="app-frame" onClick={handleBackgroundTap}>
       <SpaceCanvas warp={warpActive} />
-      <div className="aurora aurora-cyan" aria-hidden="true" />
-      <div className="aurora aurora-purple" aria-hidden="true" />
-      <div className="aurora aurora-pink" aria-hidden="true" />
+      <div className="aurora aurora-gold-top" aria-hidden="true" />
+      <div className="aurora aurora-amber-bottom" aria-hidden="true" />
 
       <header className="topbar">
         <button type="button" className="brand" onClick={() => navigateTo('home')}>
           <span className="brand-badge">12</span>
           <span className="brand-text">
             <strong>DIVYA</strong>
-            <span>MISSION {completedCount}/5</span>
+            <span>VIP {completedCount}/5</span>
           </span>
         </button>
 
@@ -190,7 +189,7 @@ export default function App() {
         <div className="header-right">
           <button type="button" className="blast-btn" onClick={triggerPartyBlast}>
             <PartyPopper size={15} />
-            <span>Blast!</span>
+            <span>Gold Blast</span>
           </button>
           <MusicController
             musicPlaying={musicPlaying}
@@ -260,7 +259,6 @@ export default function App() {
         )}
       </main>
 
-      {/* MOBILE BOTTOM APP BAR */}
       <nav className="mobile-dock" aria-label="Mobile page navigation">
         {NAV_PAGES.map((page) => {
           const Icon = page.icon;

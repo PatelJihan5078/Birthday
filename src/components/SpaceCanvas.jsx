@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-const COLORS = ['#38bdf8', '#c084fc', '#fde047', '#fb923c', '#34d399', '#f472b6', '#ffffff'];
+const GOLD_PALETTE = ['#fde68a', '#f7d06b', '#d4a243', '#fffbeb', '#f59e0b', '#fbbf24'];
 
 export function triggerBurst(options = {}) {
   if (typeof window === 'undefined') return;
@@ -25,42 +25,42 @@ export default function SpaceCanvas({ warp = false }) {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const starCount = width < 640 ? 90 : 170;
-    const stars = Array.from({ length: starCount }, (_, idx) => {
+    const dustCount = width < 640 ? 75 : 145;
+    const motes = Array.from({ length: dustCount }, (_, idx) => {
       const layer = idx % 3;
       return {
         x: Math.random() * width,
         y: Math.random() * height,
         r: layer === 0 ? 0.8 + Math.random() * 0.7 : layer === 1 ? 1.2 + Math.random() * 0.9 : 1.8 + Math.random() * 1.1,
-        alpha: 0.25 + Math.random() * 0.7,
-        twinkle: (Math.random() * 0.025 + 0.008) * (Math.random() > 0.5 ? 1 : -1),
-        speed: layer === 0 ? 0.14 : layer === 1 ? 0.34 : 0.65,
-        color: idx % 11 === 0 ? '#38bdf8' : idx % 13 === 0 ? '#fde047' : idx % 17 === 0 ? '#f472b6' : '#e2e8f0',
+        alpha: 0.18 + Math.random() * 0.65,
+        twinkle: (Math.random() * 0.02 + 0.006) * (Math.random() > 0.5 ? 1 : -1),
+        speed: layer === 0 ? 0.14 : layer === 1 ? 0.28 : 0.48,
+        color: idx % 5 === 0 ? '#fffbeb' : idx % 3 === 0 ? '#fde68a' : '#d4a243',
       };
     });
 
-    const shootingStars = [];
+    const streaks = [];
     const particles = [];
 
     const spawnBurst = (detail = {}) => {
       const originX = detail.x ?? width * (0.25 + Math.random() * 0.5);
       const originY = detail.y ?? height * (0.25 + Math.random() * 0.35);
-      const count = prefersReduced ? 12 : (detail.count ?? 48);
+      const count = prefersReduced ? 12 : (detail.count ?? 52);
       const kind = detail.kind ?? 'confetti';
 
       for (let i = 0; i < count; i += 1) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = (kind === 'firework' ? 2.5 : 1.8) + Math.random() * (kind === 'firework' ? 7.8 : 5.5);
+        const speed = (kind === 'firework' ? 2.4 : 1.7) + Math.random() * (kind === 'firework' ? 7.6 : 5.2);
         particles.push({
           x: originX,
           y: originY,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - (kind === 'confetti' ? 2.2 : 0.8),
+          vy: Math.sin(angle) * speed - (kind === 'confetti' ? 2.1 : 0.7),
           size: 4 + Math.random() * 5,
-          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          color: GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)],
           alpha: 1,
-          decay: 0.011 + Math.random() * 0.012,
-          gravity: kind === 'firework' ? 0.065 : 0.12,
+          decay: 0.011 + Math.random() * 0.011,
+          gravity: kind === 'firework' ? 0.065 : 0.11,
           rot: Math.random() * Math.PI * 2,
           rotSpeed: (Math.random() - 0.5) * 0.25,
           shape: i % 3 === 0 ? 'star' : i % 2 === 0 ? 'rect' : 'dot',
@@ -87,8 +87,8 @@ export default function SpaceCanvas({ warp = false }) {
         const innerAngle = outerAngle + Math.PI / 5;
         const ox = cx + Math.cos(outerAngle) * r;
         const oy = cy + Math.sin(outerAngle) * r;
-        const ix = cx + Math.cos(innerAngle) * (r * 0.45);
-        const iy = cy + Math.sin(innerAngle) * (r * 0.45);
+        const ix = cx + Math.cos(innerAngle) * (r * 0.44);
+        const iy = cy + Math.sin(innerAngle) * (r * 0.44);
         if (i === 0) ctx.moveTo(ox, oy);
         else ctx.lineTo(ox, oy);
         ctx.lineTo(ix, iy);
@@ -101,59 +101,56 @@ export default function SpaceCanvas({ warp = false }) {
       frame += 1;
       ctx.clearRect(0, 0, width, height);
 
-      const isWarp = warpRef.current && !prefersReduced;
-      const speedMult = isWarp ? 14 : 1;
+      const isCelebration = warpRef.current && !prefersReduced;
+      const speedMult = isCelebration ? 6 : 1;
 
-      for (let i = 0; i < stars.length; i += 1) {
-        const s = stars[i];
-        s.alpha += s.twinkle;
-        if (s.alpha > 1 || s.alpha < 0.2) s.twinkle *= -1;
-        s.y += s.speed * speedMult;
-        if (s.y > height + 10) {
-          s.y = -10;
-          s.x = Math.random() * width;
+      for (let i = 0; i < motes.length; i += 1) {
+        const m = motes[i];
+        m.alpha += m.twinkle;
+        if (m.alpha > 0.95 || m.alpha < 0.15) m.twinkle *= -1;
+        m.y -= m.speed * speedMult; // gentle floating gold stardust upward
+        if (m.y < -10) {
+          m.y = height + 10;
+          m.x = Math.random() * width;
         }
 
-        ctx.globalAlpha = Math.max(0.2, Math.min(1, s.alpha));
-        ctx.fillStyle = s.color;
-        if (isWarp) {
-          ctx.fillRect(s.x, s.y - 18, Math.max(1.5, s.r), 24);
-        } else {
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.globalAlpha = Math.max(0.15, Math.min(1, m.alpha));
+        ctx.fillStyle = m.color;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      if (!prefersReduced && frame % 120 === 0 && shootingStars.length < 2) {
-        shootingStars.push({
+      if (!prefersReduced && frame % 130 === 0 && streaks.length < 2) {
+        streaks.push({
           x: Math.random() * width * 0.85,
           y: Math.random() * height * 0.4,
-          vx: 9 + Math.random() * 5,
-          vy: 3.5 + Math.random() * 2.5,
+          vx: 8 + Math.random() * 5,
+          vy: 3 + Math.random() * 2,
           life: 1,
         });
       }
 
-      for (let i = shootingStars.length - 1; i >= 0; i -= 1) {
-        const st = shootingStars[i];
+      for (let i = streaks.length - 1; i >= 0; i -= 1) {
+        const st = streaks[i];
         st.x += st.vx;
         st.y += st.vy;
         st.life -= 0.025;
         if (st.life <= 0) {
-          shootingStars.splice(i, 1);
+          streaks.splice(i, 1);
           continue;
         }
         ctx.save();
         ctx.globalAlpha = st.life;
-        const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 7, st.y - st.vy * 7);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 6, st.y - st.vy * 6);
+        grad.addColorStop(0, '#fffbeb');
+        grad.addColorStop(0.4, '#f7d06b');
+        grad.addColorStop(1, 'rgba(212, 162, 67, 0)');
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(st.x, st.y);
-        ctx.lineTo(st.x - st.vx * 7, st.y - st.vy * 7);
+        ctx.lineTo(st.x - st.vx * 6, st.y - st.vy * 6);
         ctx.stroke();
         ctx.restore();
       }
@@ -180,7 +177,7 @@ export default function SpaceCanvas({ warp = false }) {
         if (p.shape === 'rect') {
           ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
         } else if (p.shape === 'star') {
-          drawStarShape(0, 0, p.size * 0.65);
+          drawStarShape(0, 0, p.size * 0.68);
         } else {
           ctx.beginPath();
           ctx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);

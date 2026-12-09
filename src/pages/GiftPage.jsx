@@ -4,11 +4,11 @@ import { triggerBurst } from '../components/SpaceCanvas';
 import { playTone, playVictory } from '../utils/sound';
 
 const MISSION_ITEMS = [
-  { key: 'rocket', label: '1. Launch Rocket', page: 'home' },
-  { key: 'arcade', label: '2. Score 50+ Arcade', page: 'arcade' },
+  { key: 'crest', label: '1. Ignite Gold Crest', page: 'home' },
+  { key: 'arcade', label: '2. Score 50+ Gold Rush', page: 'arcade' },
   { key: 'cake', label: '3. Blow 12 Candles', page: 'cake' },
-  { key: 'pods', label: '4. Open 4 Pods', page: 'wishes' },
-  { key: 'gift', label: '5. Crack Loot Vault', page: 'gift' },
+  { key: 'pods', label: '4. Break 4 Gold Seals', page: 'wishes' },
+  { key: 'gift', label: '5. Crack 24K Vault', page: 'gift' },
 ];
 
 export default function GiftPage({ missions, onMissionComplete, sfxEnabled, onNavigate }) {
@@ -42,25 +42,24 @@ export default function GiftPage({ missions, onMissionComplete, sfxEnabled, onNa
 
   const launchChampionShow = (e) => {
     if (sfxEnabled) playVictory();
-    triggerBurst({ x: e?.clientX, y: e?.clientY, count: 110, kind: 'firework' });
+    triggerBurst({ x: e?.clientX, y: e?.clientY, count: 115, kind: 'firework' });
   };
 
   return (
     <div className="page-enter page-shell">
       <div className="page-header-block">
-        <span className="eyebrow">MISSION 05 · BOSS LOOT VAULT</span>
-        <h1>Crack the Vault for <em>Divya&apos;s VIP Pass!</em></h1>
-        <p>Tap the cosmic loot vault 3 times to break its energy lock and claim your Level 12 Birthday Pass.</p>
+        <span className="eyebrow">MISSION 05 · 24K LOOT VAULT</span>
+        <h1>Crack the Vault for <em>Divya&apos;s VIP Pass</em></h1>
+        <p>Tap the Obsidian &amp; Gold vault 3 times to unlock your exclusive Level 12 Golden Birthday Pass.</p>
       </div>
 
-      {/* MISSION CHECKLIST */}
       <section className={`mission-panel glass-card ${allDone ? 'all-complete' : ''}`}>
         <div className="mission-top">
           <div>
-            <span className="eyebrow">GALACTIC MISSION TRACKER</span>
+            <span className="eyebrow">VIP MISSION TRACKER</span>
             <h3>
               {allDone
-                ? '🏆 GALACTIC CHAMPION! All 5 Missions Complete!'
+                ? '👑 ROYAL CHAMPION! All 5 Missions Complete!'
                 : `Progress: ${completedCount} of 5 Missions Cleared`}
             </h3>
           </div>
@@ -89,21 +88,20 @@ export default function GiftPage({ missions, onMissionComplete, sfxEnabled, onNa
         </div>
       </section>
 
-      {/* VAULT SECTION */}
       <section className="gift-layout">
         <div className="gift-copy glass-card">
-          <span className="eyebrow">FINAL SURPRISE</span>
-          <h2>Level 12 <em>Boss Loot Crate</em></h2>
+          <span className="eyebrow">FINAL REWARD</span>
+          <h2>24K Black &amp; Gold <em>VIP Vault</em></h2>
           <p>
-            This crate is sealed with a triple cosmic lock. Tap it fast 3 times to unlock your exclusive birthday voucher!
+            Triple-locked just for Divya&apos;s 12th birthday. Tap the vault 3 times to smash open your Golden VIP Pass!
           </p>
           <div className="gift-btns">
             <button type="button" className="button button-gold" onClick={handleGiftTap}>
-              {giftUnlocked ? <><RotateCcw size={17} /> Lock Crate Again</> : <><Gift size={17} /> Tap Crate ({giftTaps}/3)</>}
+              {giftUnlocked ? <><RotateCcw size={17} /> Lock Vault Again</> : <><Gift size={17} /> Tap Vault ({giftTaps}/3)</>}
             </button>
             {giftUnlocked && (
-              <button type="button" className="button button-cyan" onClick={launchChampionShow}>
-                <PartyPopper size={17} /> Celebrate!
+              <button type="button" className="button button-outline" onClick={launchChampionShow}>
+                <PartyPopper size={17} /> Gold Fireworks!
               </button>
             )}
           </div>
@@ -114,7 +112,7 @@ export default function GiftPage({ missions, onMissionComplete, sfxEnabled, onNa
           type="button"
           className={`crate-stage glass-card tap-${giftTaps} ${giftUnlocked ? 'crate-open' : ''}`}
           onClick={handleGiftTap}
-          aria-label="Tap birthday gift crate to open"
+          aria-label="Tap birthday vault to open"
         >
           {!giftUnlocked ? (
             <>
@@ -129,13 +127,13 @@ export default function GiftPage({ missions, onMissionComplete, sfxEnabled, onNa
               </div>
               <span className="crate-hint">
                 {giftTaps === 0 && 'Tap 3 times to unlock!'}
-                {giftTaps === 1 && 'Cracking... 2 more taps! 💥'}
+                {giftTaps === 1 && 'Cracking... 2 more taps! ✨'}
                 {giftTaps === 2 && 'Almost open! 1 last tap! 🔥'}
               </span>
             </>
           ) : (
             <div className="golden-pass">
-              <div className="pass-badge">★ GOLDEN BIRTHDAY PASS ★</div>
+              <div className="pass-badge">★ 24K GOLDEN BIRTHDAY PASS ★</div>
               <h3>LEVEL 12 VIP VOUCHER</h3>
               <p>Redeemable with your brother for:</p>
               <ul>
@@ -143,7 +141,7 @@ export default function GiftPage({ missions, onMissionComplete, sfxEnabled, onNa
                 <li>🎮 Extra Gaming &amp; Party Time</li>
                 <li>🎁 One Awesome Birthday Surprise!</li>
               </ul>
-              <span className="pass-foot">VALID FOREVER · FOR DIVYA</span>
+              <span className="pass-foot">BLACK &amp; GOLD EDITION · FOR DIVYA</span>
             </div>
           )}
         </button>
