@@ -161,7 +161,7 @@ export default function HomePage({
                 </div>
                 <strong>{card.title}</strong>
                 <span>{card.desc}</span>
-                <span className="portal-go">Enter page <ArrowRight size={14} /></span>
+                <span className="portal-go">Unwrap layer <ArrowRight size={14} /></span>
               </button>
             );
           })}

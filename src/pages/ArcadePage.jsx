@@ -304,7 +304,7 @@ export default function ArcadePage({ sfxEnabled, onMissionComplete, onNavigate }
           Back to VIP Home
         </button>
         <button type="button" className="button button-gold" onClick={() => onNavigate('cake')}>
-          Next: Black &amp; Gold Cake <ArrowRight size={16} />
+          Unwrap Layer 03: Black &amp; Gold Cake <ArrowRight size={16} />
         </button>
       </div>
     </div>

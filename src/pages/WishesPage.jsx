@@ -133,7 +133,7 @@ export default function WishesPage({ sfxEnabled, onMissionComplete, onNavigate }
           Back to Cake
         </button>
         <button type="button" className="button button-gold" onClick={() => onNavigate('photos')}>
-          Next: Hall of Fame Photos <ArrowRight size={16} />
+          Unwrap Layer 05: Hall of Fame Photos <ArrowRight size={16} />
         </button>
       </div>
     </div>

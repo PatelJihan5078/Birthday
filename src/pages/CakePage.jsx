@@ -220,7 +220,7 @@ export default function CakePage({ sfxEnabled, onMissionComplete, onNavigate }) 
           Back to Gold Rush
         </button>
         <button type="button" className="button button-gold" onClick={() => onNavigate('wishes')}>
-          Next: Gold Seals &amp; Letter <ArrowRight size={16} />
+          Unwrap Layer 04: Gold Seals &amp; Letter <ArrowRight size={16} />
         </button>
       </div>
     </div>

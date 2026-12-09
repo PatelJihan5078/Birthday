@@ -79,7 +79,7 @@ export default function PhotosPage({ photos, setPhotos, sfxEnabled, onNavigate }
           Back to Gold Seals
         </button>
         <button type="button" className="button button-gold" onClick={() => onNavigate('gift')}>
-          Final Page: 24K Loot Vault <ArrowRight size={16} />
+          Unwrap Final Layer: 24K Loot Vault <ArrowRight size={16} />
         </button>
       </div>
 
